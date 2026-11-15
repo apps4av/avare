@@ -315,9 +315,10 @@ Redistribution and use in source and binary forms, with or without modification,
     <string name="ProServicesTitle">Subscription Services</string>
     <string name="ProServicesSubscribe">Subscribe</string>
     <string name="ProServiceUnavailable">Paid Services are currently unavailable.</string>
-    <string name="ProServicesDescription">Avare Paid includes:\n\n\u2022 Unlimited charts in every Download category. Free users may keep one chart per category; Databases and Weather/TFRs are always unlimited, and updates to charts you already have are always allowed.\n\u2022 Documents: read FAA documents in the built-in PDF reader, view weather pictures, keep your own files, and back up or restore your saved plans, lists and aircraft.\n\nSign in with your email to create or restore your account, then tap Subscribe.</string>
+    <string name="ProServicesDescription">Avare Paid includes:\n\n\u2022 Unlimited charts in every Download category. Free users may keep one chart per category. Databases (Required) and Weather/TFRs stay free, and updates to charts you already have are always allowed. FAA documents require a subscription.\n\u2022 Documents: read FAA documents in the built-in PDF reader, view weather pictures, keep your own files, and back up or restore your saved plans, lists and aircraft.\n\nSign in with your email to create or restore your account, then tap Subscribe.</string>
     <string name="ProDownloadLimitTitle">Paid Subscription Required</string>
-    <string name="ProDownloadLimitMessage">Free users may keep only one chart per category on the device (Databases and Weather/TFRs are always unlimited). Delete the existing chart in that category first, or subscribe to Avare Paid to keep as many charts as you like. Updates to charts you already have remain free.</string>
+    <string name="ProDownloadLimitMessage">Free users may keep only one chart per category on the device. Databases (Required) and Weather/TFRs stay free. Delete the existing chart in that category first, or subscribe to Avare Paid to keep as many charts as you like. Updates to charts you already have remain free.</string>
+    <string name="ProDownloadFaaMessage">FAA documents require an Avare Paid subscription. These are the AIM, 14 CFR, Handbooks, Handbooks Specialty, ACS, and Advisory Circulars under Databases.</string>
     <string name="ProSignInRegister">Sign in / Register</string>
     <string name="ProForgotPassword">Forgot password?</string>
     <string name="ProForgotPasswordTitle">Reset password</string>

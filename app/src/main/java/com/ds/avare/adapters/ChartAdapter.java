@@ -214,11 +214,11 @@ public class ChartAdapter extends BaseExpandableListAdapter {
         }
         double lat = l.getLatitude();
         double lon = l.getLongitude();
-        // sectional index in boundries is 0
+        // sectional index in boundaries is 0; name matches the Download list
         String chart = Boundaries.getInstance().findChartOn("0", lon, lat);
 
-        for(int child = 0; child < mChildrenFiles[GROUP_SECTIONAL].length; child++) {
-            if(chart.equals(mChildrenFiles[GROUP_SECTIONAL][child])) {
+        for(int child = 0; child < mChildren[GROUP_SECTIONAL].length; child++) {
+            if(chart.equals(mChildren[GROUP_SECTIONAL][child])) {
                 return mChildrenFiles[GROUP_SECTIONAL][child];
             }
         }
@@ -448,14 +448,30 @@ public class ChartAdapter extends BaseExpandableListAdapter {
     }
 
     /**
+     * True for the FAA documents listed under Databases (AIM, 14 CFR,
+     * Handbooks, ACS, Advisory Circulars). The required navigation
+     * database in that same group is not one of them.
+     */
+    public boolean isFaaDocument(String name) {
+        if (name == null) {
+            return false;
+        }
+        for (int child = 0; child < mChildrenFiles[GROUP_DATABASE].length; child++) {
+            if (name.equals(mChildrenFiles[GROUP_DATABASE][child])) {
+                return child != 0;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Per-chart Paid-subscription gate. Free users are limited to a single
-     * downloaded chart per category, with the exception of {@link
-     * #GROUP_DATABASE} and {@link #GROUP_WEATHER} (which contains weather,
-     * NEXRAD and TFRs — i.e. the "database", "weather" and "tfr"
-     * categories called out in the spec). Updating a chart that is already
-     * on disk is always allowed (the file count in the category doesn't
-     * change). Downloading a NEW chart into a non-exempt category is
-     * blocked when that category already has another downloaded chart.
+     * downloaded chart per category. {@link #GROUP_WEATHER} (weather,
+     * NEXRAD and TFRs) and the required navigation database stay free.
+     * FAA documents under Databases always require Paid, including updates.
+     * Updating a chart that is already on disk is otherwise allowed.
+     * Downloading a new chart into a limited category is blocked when that
+     * category already has another downloaded chart.
      *
      * Re-evaluated on every call so that the batched download chain in
      * {@link com.ds.avare.ChartsDownloadActivity} reacts live to the
@@ -468,6 +484,9 @@ public class ChartAdapter extends BaseExpandableListAdapter {
     public boolean requiresProForChart(String name) {
         if (name == null) {
             return false;
+        }
+        if (isFaaDocument(name)) {
+            return true;
         }
         for (int group = 0; group < GROUP_NUM; group++) {
             if (group == GROUP_DATABASE || group == GROUP_WEATHER) {

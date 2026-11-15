@@ -305,17 +305,17 @@ public class ChartsDownloadActivity extends BaseActivity {
     }
 
     /**
-     * Free user tried to download a chart that would exceed the
-     * one-per-category limit. Uncheck it so the batch can keep moving
-     * through any remaining (exempt or update) items, and surface the
-     * Paid-subscription dialog the first time it happens this batch.
+     * Free user tried to download a chart past the one-per-category
+     * limit, or an FAA document. Uncheck it so the batch can keep moving
+     * through any remaining items, and surface the Paid-subscription
+     * dialog the first time it happens this batch.
      */
     private boolean skipGatedChart(String name) {
         mChartAdapter.unsetChecked(name);
         mChartAdapter.notifyDataSetChanged();
         if (!mBatchProWarned) {
             mBatchProWarned = true;
-            showProRequiredDialog();
+            showProRequiredDialog(mChartAdapter.isFaaDocument(name));
         }
         return download();
     }
@@ -332,16 +332,19 @@ public class ChartsDownloadActivity extends BaseActivity {
 
     /**
      * Show the "Paid subscription required" prompt offering a Subscribe
-     * shortcut into {@link ProActivity}.
+     * shortcut into {@link ProActivity}. FAA documents use their own
+     * explanation; a second chart in one category uses the chart limit.
      */
-    private void showProRequiredDialog() {
+    private void showProRequiredDialog(boolean faaDocument) {
         if (isFinishing()) {
             return;
         }
         DecoratedAlertDialogBuilder builder =
                 new DecoratedAlertDialogBuilder(ChartsDownloadActivity.this);
         builder.setTitle(getString(R.string.ProDownloadLimitTitle));
-        builder.setMessage(getString(R.string.ProDownloadLimitMessage));
+        builder.setMessage(getString(faaDocument
+                ? R.string.ProDownloadFaaMessage
+                : R.string.ProDownloadLimitMessage));
         builder.setCancelable(false);
         builder.setNegativeButton(getString(R.string.Cancel),
                 new DialogInterface.OnClickListener() {
