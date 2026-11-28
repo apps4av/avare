@@ -74,14 +74,4 @@ public class ProceduresProvider extends MainProvider {
         return true;
     }
 
-    /**
-     * Sync database on folder change, deleted database, new database, and other conditions
-     */
-    public void resetDatabase() {
-        if(mDatabaseHelper != null) {
-            mDatabaseHelper.close();
-        }
-        onCreate();
-    }
-
 }

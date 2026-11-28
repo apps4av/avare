@@ -26,6 +26,16 @@ public class MainProvider extends ContentProvider {
         return true;
     }
 
+    /**
+     * Sync database on folder change, deleted database, new database, and other conditions
+     */
+    public void resetDatabase() {
+        if (mDatabaseHelper != null) {
+            mDatabaseHelper.close();
+        }
+        onCreate();
+    }
+
     @Nullable
     @Override
     public Cursor query(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection, @Nullable String[] selectionArgs, @Nullable String sortOrder) {

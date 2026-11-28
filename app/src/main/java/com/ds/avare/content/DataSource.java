@@ -16,6 +16,7 @@ package com.ds.avare.content;
 import android.content.ContentProviderClient;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.net.Uri;
 
 import com.ds.avare.StorageService;
 import com.ds.avare.flight.Aircraft;
@@ -68,39 +69,39 @@ public class DataSource {
     }
 
     public static void reset() {
-        ContentProviderClient client;
         ContentResolver resolver = StorageService.getInstance().getApplicationContext().getContentResolver();
+        resetProvider(resolver, ObstaclesContract.AUTHORITY_URI);
+        resetProvider(resolver, ProceduresContract.AUTHORITY_URI);
+        resetProvider(resolver, WeatherContract.AUTHORITY_URI);
+        resetProvider(resolver, GameTfrContract.AUTHORITY_URI);
+        resetProvider(resolver, LocationContract.AUTHORITY_URI);
+        resetProvider(resolver, UserContract.AUTHORITY_URI);
+    }
 
-        client = resolver.acquireContentProviderClient(ObstaclesContract.AUTHORITY_URI);
-        ObstaclesProvider oprovider = (ObstaclesProvider) client.getLocalContentProvider();
-        oprovider.resetDatabase();
-        client.release();
-
-        client = resolver.acquireContentProviderClient(ProceduresContract.AUTHORITY_URI);
-        ProceduresProvider pprovider = (ProceduresProvider) client.getLocalContentProvider();
-        pprovider.resetDatabase();
-        client.release();
-
-        client = resolver.acquireContentProviderClient(WeatherContract.AUTHORITY_URI);
-        WeatherProvider wprovider = (WeatherProvider) client.getLocalContentProvider();
-        wprovider.resetDatabase();
-        client.release();
-
-        client = resolver.acquireContentProviderClient(GameTfrContract.AUTHORITY_URI);
-        GameTfrProvider gprovider = (GameTfrProvider) client.getLocalContentProvider();
-        gprovider.resetDatabase();
-        client.release();
-
-        client = resolver.acquireContentProviderClient(LocationContract.AUTHORITY_URI);
-        LocationProvider lprovider = (LocationProvider) client.getLocalContentProvider();
-        lprovider.resetDatabase();
-        client.release();
-
-        client = resolver.acquireContentProviderClient(UserContract.AUTHORITY_URI);
-        UserProvider uprovider = (UserProvider) client.getLocalContentProvider();
-        uprovider.resetDatabase();
-        client.release();
-
+    /**
+     * acquireContentProviderClient() returns null when that provider is not
+     * available, which happens when a chart download finishes as the process
+     * is stopping. getLocalContentProvider() is null for a non-local provider.
+     * Either used to crash the download-complete handler.
+     */
+    private static void resetProvider(ContentResolver resolver, Uri uri) {
+        ContentProviderClient client = null;
+        try {
+            client = resolver.acquireContentProviderClient(uri);
+            if (client == null) {
+                return;
+            }
+            MainProvider provider = (MainProvider) client.getLocalContentProvider();
+            if (provider != null) {
+                provider.resetDatabase();
+            }
+        } catch (Throwable ignored) {
+            // a failed reset must not take down the download handler; the next query reopens the database
+        } finally {
+            if (client != null) {
+                client.release();
+            }
+        }
     }
 
     // location helper

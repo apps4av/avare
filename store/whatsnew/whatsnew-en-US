@@ -1,2 +1,3 @@
-When a chart is missing, ask for the regional download such as North Central or East Central instead of a legacy city sectional.
+On Download, if you are not subscribed, show Paid Subscription Recommended each time you open it. Cancel closes it. Subscribe opens Subscription Services.
+Fixed a crash when a chart download finishes as Avare closes.
 Thank you for flying with Avare. Send feedback at the Apps4Av forum.

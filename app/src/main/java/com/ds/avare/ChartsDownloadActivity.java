@@ -12,7 +12,6 @@ Redistribution and use in source and binary forms, with or without modification,
 package com.ds.avare;
 
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.ComponentName;
@@ -205,6 +204,22 @@ public class ChartsDownloadActivity extends BaseActivity {
     public void onResume() {
         super.onResume();
 
+        RevenueCatService.isProEntitled(new RevenueCatService.EntitlementCallback() {
+            @Override
+            public void onResult(final boolean entitled) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (!entitled && !isFinishing()) {
+                            showProRequiredDialog(
+                                    getString(R.string.ProDownloadVisitTitle),
+                                    getString(R.string.ProDownloadVisitMessage));
+                        }
+                    }
+                });
+            }
+        });
+
         mService.registerGpsListener(mGpsInfc);
 
         /*
@@ -336,15 +351,21 @@ public class ChartsDownloadActivity extends BaseActivity {
      * explanation; a second chart in one category uses the chart limit.
      */
     private void showProRequiredDialog(boolean faaDocument) {
+        showProRequiredDialog(
+                getString(R.string.ProDownloadLimitTitle),
+                getString(faaDocument
+                        ? R.string.ProDownloadFaaMessage
+                        : R.string.ProDownloadLimitMessage));
+    }
+
+    private void showProRequiredDialog(String title, String message) {
         if (isFinishing()) {
             return;
         }
         DecoratedAlertDialogBuilder builder =
                 new DecoratedAlertDialogBuilder(ChartsDownloadActivity.this);
-        builder.setTitle(getString(R.string.ProDownloadLimitTitle));
-        builder.setMessage(getString(faaDocument
-                ? R.string.ProDownloadFaaMessage
-                : R.string.ProDownloadLimitMessage));
+        builder.setTitle(title);
+        builder.setMessage(message);
         builder.setCancelable(false);
         builder.setNegativeButton(getString(R.string.Cancel),
                 new DialogInterface.OnClickListener() {
