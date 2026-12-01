@@ -93,6 +93,9 @@ public class ChartsDownloadActivity extends BaseActivity {
      */
     private boolean mBatchProWarned = false;
 
+    /** Bottom-of-list card. Shown when the user is not subscribed. */
+    private View mSubscribeCard;
+
     /*
      * (non-Javadoc)
      * @see android.app.Activity#onBackPressed()
@@ -134,6 +137,19 @@ public class ChartsDownloadActivity extends BaseActivity {
         }
         
         ExpandableListView list = (ExpandableListView)view.findViewById(R.id.chart_download_list);
+        mSubscribeCard = view.findViewById(R.id.chart_download_subscribe);
+        mSubscribeCard.setVisibility(View.GONE);
+        mSubscribeCard.findViewById(R.id.chart_download_subscribe_button)
+                .setOnClickListener(new OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        try {
+                            startActivity(new Intent(ChartsDownloadActivity.this, ProActivity.class));
+                        } catch (Throwable ignored) {
+                            // Paid screen is optional
+                        }
+                    }
+                });
         list.setAdapter(mChartAdapter);
         list.setOnChildClickListener(new ExpandableListView.OnChildClickListener() {
             @Override
@@ -149,6 +165,9 @@ public class ChartsDownloadActivity extends BaseActivity {
         mWebview = (WebView)view.findViewById(R.id.chart_download_webview);
         mWebview.loadUrl((com.ds.avare.utils.Helper.getWebViewFile(getApplicationContext(), "chart")));
         mWebview.getSettings().setBuiltInZoomControls(true);
+        mWebview.getSettings().setUseWideViewPort(true);
+        mWebview.getSettings().setLoadWithOverviewMode(true);
+        mWebview.setBackgroundColor(android.graphics.Color.BLACK);
 
         mDLButton = (Button)view.findViewById(R.id.chart_download_button_dl);
         mDLButton.setOnClickListener(new OnClickListener() {
@@ -210,10 +229,8 @@ public class ChartsDownloadActivity extends BaseActivity {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        if (!entitled && !isFinishing()) {
-                            showProRequiredDialog(
-                                    getString(R.string.ProDownloadVisitTitle),
-                                    getString(R.string.ProDownloadVisitMessage));
+                        if (!isFinishing() && mSubscribeCard != null) {
+                            mSubscribeCard.setVisibility(entitled ? View.GONE : View.VISIBLE);
                         }
                     }
                 });
