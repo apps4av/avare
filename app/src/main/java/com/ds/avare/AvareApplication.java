@@ -36,6 +36,9 @@ public class AvareApplication extends Application {
         // Firebase via a ContentProvider, but call here defensively.
         try {
             FirebaseApp.initializeApp(getApplicationContext());
+            // Install App Check before Auth or Firestore. The shared project
+            // rejects those calls without a token, same as AvareX.
+            AppCheckInstaller.install();
         } catch (Throwable ignored) {
             // ignore — Firebase is optional
         }
