@@ -196,11 +196,11 @@ public class Preferences implements SharedPreferences.OnSharedPreferenceChangeLi
             val = "0";
         }
         if (val.equals("0")) {
-            return "http://www.apps4av.org/regions/";
+            return "https://www.apps4av.org/regions/";
         } else if (val.equals("1")) {
             return "https://avare.bubble.org/";
         } else if (val.equals("2")) {
-            val = mPref.getString(mContext.getString(R.string.PrivateServer), "http://127.0.0.1/");
+            val = mPref.getString(mContext.getString(R.string.PrivateServer), "https://127.0.0.1/");
             if (!val.substring(val.length() - 1).equals("/")) {
                 val = val + "/";
             }

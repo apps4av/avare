@@ -26,7 +26,7 @@ authors: zkhan, jlmcgraw
             android:summary="@string/RootSummary"
             android:title="@string/RootLabel" />
         <com.ds.avare.utils.EditTextPreferenceWithSummary
-            android:defaultValue="http://127.0.0.1/"
+            android:defaultValue="https://127.0.0.1/"
             android:key="@string/PrivateServer"
             android:summary="@string/PrivateServerSummary"
             android:title="@string/PrivateServerLabel" />

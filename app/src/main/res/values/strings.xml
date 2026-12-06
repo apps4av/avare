@@ -516,7 +516,7 @@ Redistribution and use in source and binary forms, with or without modification,
     <string name="ChartType3D">ChartType3D</string>
     <string name="PrivateServer">PrivateServerValue</string>
     <string name="PrivateServerLabel">Private Server Address</string>
-    <string name="PrivateServerSummary">Specify IP address of the private server - Must choose Private Server in option Chart Download Server</string>
+    <string name="PrivateServerSummary">HTTPS address of the private server. Chart and weather downloads require https://. Must choose Private Server under Charts Download Server</string>
 
     <string name="DeclareEmergency">Declare Emergency?</string>
     <string name="DeclareEmergencyDetails">1.Set Destination to Nearest Airport\n2.Load Emergency Checklist\n3.Show distance guidance\n</string>
